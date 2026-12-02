@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee"><title>AI Issue Fact Checker｜議題查核室</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="首頁"><span class="brand-mark">F</span><span>議題查核 <small>ISSUE FACT CHECKER</small></span></a><span id="mode" class="mode">正在連線…</span></header>
+  <main>
+    <section class="hero"><div class="eyebrow">三方對辯・來源優先・不預設結論</div><h1>把議題<br><em>放到證據面前。</em></h1><p>正反方輪流直接回應彼此論點；裁判逐輪判斷是否繼續，並把事實、價值判斷與政治立場清楚呈現。</p></section>
+    <section class="composer"><div class="mode-tabs" role="tablist" aria-label="辯論輸入模式"><button type="button" class="mode-tab active" data-mode="question" role="tab" aria-selected="true">提出議題</button><button type="button" class="mode-tab" data-mode="positions" role="tab" aria-selected="false">提供正反方意見</button></div><div id="question-panel"><label for="claim">你想討論哪個議題？</label><textarea id="claim" maxlength="10000" placeholder="例如：政府該不該普發兩萬元？"></textarea><p class="hint">可補充國家／地區、議題涉及的時間或你特別在意的條件。</p></div><div id="positions-panel" class="hidden"><label for="claim">辯題（可留空，裁判會依兩方意見整理）</label><textarea id="claim-alt" maxlength="3000" placeholder="例如：政府該不該普發兩萬元？"></textarea><label for="affirmative-opinion">正方立場／開篇論點</label><textarea id="affirmative-opinion" maxlength="5000" placeholder="寫下支持立場、主要理由、重視的價值或議題目標…"></textarea><label for="negative-opinion">反方立場／開篇論點</label><textarea id="negative-opinion" maxlength="5000" placeholder="寫下反對立場、主要理由、重視的價值或替代方案…"></textarea><p class="hint">裁判會保留兩造原始意見；Agent 會據此查證、回應並繼續攻防。</p></div><div class="compose-bottom"><span id="counter">0 / 10000</span><button id="submit">開始辯論 <span aria-hidden="true">↗</span></button></div></section>
+    <section id="loading" class="loading hidden"><div class="progress-head"><span class="spinner"></span><div><strong id="progress-title">準備查核</strong><p id="progress-detail">正在連接查核服務…</p></div></div><ol class="progress-steps"><li data-stage="refine"><span class="step-dot"></span><div><strong>問題整理</strong><small>裁判改寫討論問題</small></div></li><li data-stage="search"><span class="step-dot"></span><div><strong>正反蒐證</strong><small>各自搜尋獨立來源</small></div></li><li data-stage="debate"><span class="step-dot"></span><div><strong>交鋒與裁判</strong><small>輪數由裁判決定</small></div></li></ol><section id="live-content" class="live-content hidden"><h3>目前討論內容彙整</h3><div id="live-summary"></div></section></section>
+    <section id="error" class="error hidden"></section>
+    <section id="report" class="report hidden" aria-live="polite"></section>
+    <footer>查核結果是研究輔助，不代表任何政治立場。請點開原始來源自行核對。</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body></html>
