@@ -1,8 +1,41 @@
 {
   "name": "ai-issue-fact-checker",
   "version": "0.1.0",
-  "private": true,
   "description": "Three-agent issue fact-checking MVP",
-  "scripts": { "start": "node src/server.js", "dev": "node --watch src/server.js" },
-  "engines": { "node": ">=20" }
+  "author": "0x26rew",
+  "license": "MIT",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "desktop": "electron .",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac dmg zip",
+    "dist:win": "electron-builder --win nsis portable"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "tw.0x26rew.aiissuefactchecker",
+    "productName": "AI Issue Fact Checker",
+    "directories": { "output": "dist" },
+    "files": ["desktop/**/*", "src/**/*", "public/**/*", ".env.example", "package.json"],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": ["dmg", "zip"]
+    },
+    "dmg": { "artifactName": "${productName}-${version}-${arch}.${ext}" },
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": { "artifactName": "${productName}-Portable-${version}-${arch}.${ext}" }
+  }
 }

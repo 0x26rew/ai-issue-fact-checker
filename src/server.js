@@ -95,4 +95,4 @@ const server = http.createServer(async (req, res) => {
   } catch (error) { console.error(error); send(res, 500, { error: error.message || '伺服器發生錯誤。' }); }
 });
 
-server.listen(config.port, '127.0.0.1', () => console.log(`AI Political Fact Checker running at http://localhost:${config.port}`));
+server.listen(config.port, '127.0.0.1', () => console.log(`AI Issue Fact Checker running at http://localhost:${config.port}`));

@@ -52,6 +52,28 @@ npm start
 
 預設 `.env.example` 的模型金鑰與搜尋金鑰是空白，因此啟動後不會呼叫模型或搜尋服務。要進行即時查核，依下方說明建立金鑰並填入 `.env`；設定完成後重啟伺服器。
 
+## 桌面版下載（Windows／macOS）
+
+桌面版會把應用程式與執行環境一起打包，使用時不必另外安裝 Node.js。發佈後可到 [GitHub Releases](https://github.com/0x26rew/ai-issue-fact-checker/releases/latest) 下載：
+
+- **Windows x64**：下載 `AI Issue Fact Checker-Setup-0.1.0-x64.exe` 安裝，或選 `AI Issue Fact Checker-Portable-0.1.0-x64.exe` 免安裝執行。
+- **Apple Silicon Mac**：下載 `AI Issue Fact Checker-0.1.0-arm64.dmg`，將應用程式拖到 Applications。
+
+目前發佈檔沒有開發者簽章。Windows 可能顯示 SmartScreen 提示；macOS 可能提示無法驗證開發者。只從本專案 GitHub Releases 下載。Windows 可在確認來源後選擇「仍要執行」；macOS 可在 Finder 對 App 按右鍵選「打開」。
+
+首次啟動會以示範模式開啟。要使用模型與搜尋服務，從應用程式選單開啟「API 設定資料夾」，編輯其中的 `.env`，填入下方所述金鑰後重新啟動。報告會保存在同一個應用資料夾下的 `reports` 目錄。macOS 使用者資料夾位於 `~/Library/Application Support/ai-issue-fact-checker`；Windows 位於 `%APPDATA%\ai-issue-fact-checker`。
+
+### 發佈流程
+
+推送到 `main` 或手動執行 GitHub Actions 的「Build desktop releases」會建置兩個平台的安裝檔，並以 Actions artifacts 暫存 30 天。建立並推送版本標籤（例如 `v0.1.0`）後，Actions 會自動建立 GitHub Release 並附上安裝檔：
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+請讓標籤版本與 `package.json` 的 `version` 一致。
+
 ## API Key 申請位置
 
 建議先建立模型服務金鑰及 Tavily 搜尋金鑰。模型與搜尋是獨立設定：只設定模型可以分析已有資料；只設定搜尋會搜尋資料，但不會自動產生裁決。
